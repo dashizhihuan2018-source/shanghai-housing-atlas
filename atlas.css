@@ -13,3 +13,4 @@
 [data-bld]:hover{filter:brightness(.9)}
 @media(max-width:720px){#details{padding:8px;gap:6px}#details span{width:100%;margin:0}#details button{padding:3px 8px}h1{font-size:clamp(17px,5.7vw,24px)}#facts{font-size:12px}.brand span{display:none}}
 @media(max-width:370px){#layers button,#sites button{font-size:12px}#layers button{padding-inline:1px}.brand{font-size:14px}.bar{gap:3px;font-size:13px}.legend em{width:100px}}
+@media print{.mast{height:44px}.intro{padding:12px 0}.drawing{height:465px;aspect-ratio:auto}.desk{box-shadow:none}#details,.caption{display:none}#result{margin-top:15px}.columns p{font-size:13px;line-height:1.55;margin-top:8px}#notes,#scores{padding-top:12px}th,td{padding:10px}footer{margin-top:20px;padding-bottom:0}.columns{gap:2%}#basis{margin:6px 0}}
