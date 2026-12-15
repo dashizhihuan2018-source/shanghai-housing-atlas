@@ -5,15 +5,15 @@ const cases={
  plan:'https://www.jingan.gov.cn/zmhd/007008/007008001/20241025/aaee3a9f-699b-4d8c-9dbf-14f02724d43e.html',
  land:'7eb1b605-1dfd-457a-9562-129056b7d449/0',price:'https://www.shanghai.gov.cn/nw4411/20240915/be0cbc06e7bc4666923002abbeb5e5af.html',context:'上海市政府报道成交楼板价约 11.41 万元/㎡。',
  note:'固定 1 号住宅与 4 号配套，重排 2、3、5、6 号住宅。2、3、5 号按等宽分段高度近似，公共通道及入口合并为示意禁建带。未单列附属用房及架空层。试算朝向 21°，退界 3 米、排距 18 米、侧距 6 米。',
- trade:'曹家渡的两组住宅在地块转折处衔接。R3 将南墙连续日照达到一小时的点位占比提高到 98.6%，但共同室外点的日照覆盖低于 R0，弱风点也更多。'},
+ trade:'曹家渡的两组住宅在地块转折处衔接。R5 将南墙连续日照达到一小时的点位占比从 R4 的 97.3% 提高到 99.3%，共同室外点日照覆盖略有下降，弱风点仍多于 R0。'},
  shi:{title:'石门二路 053-b-1',type:'高低混合街坊',date:'2026.11.11',area:'16,809.38',far:'3.53',gfa:'59,337.11',volume:'36,384',tag:'C050202',count:5,
  plan:'https://ghzyj.sh.gov.cn/nw2268/20261111/3bc3bd58dde84df78e2ec8a858e54c6b.html',
  land:'444a59c0-9f38-461b-9b9d-55cf63ec1118/1',price:'https://m.jiemian.com/article/13082059.html',context:'据界面新闻，成交楼面价为 90,390 元/㎡，该地含商业用途。',
  note:'固定南侧 1 号高层与商业、公共服务体量，仅重排 2–6 号低层住宅。1W、1E 为 1 号高层组团的两个模型体块，W、S 为合并简化的商业体块。裙房、街墙和塔楼面积简化较大。试算朝向 28°，退界 2 米、排距 4.5 米、侧距 4 米。',
- trade:'石门二路的高层在南，低层在北。R2 与参考楼位最接近，但南墙连续日照达到一小时的点位占比降到 44.7%。R3 回升到 48.9%，仍低于 R1。'}}
-const rounds=['公示推演','R0　现有强排','R1　自动分组','R2　形态优先','R3　环境折中','R4　自动复排']
+ trade:'石门二路的高层在南，低层在北。R2 与参考楼位最接近，但南墙连续日照达到一小时的点位占比降到 44.7%。R5 从自动复排的 46.1% 提高到 60.6%，同号重合仍达 90.3%。南墙指标仍低于较疏散的 R1。'}}
+const rounds=['公示推演','R0　现有强排','R1　自动分组','R2　形态优先','R3　环境折中','R4　自动复排','R5　日照微调']
 const layers=['总平面','冬至日照','东南风','西北风']
-let selected='',key='cao',data,mode=0,variant=5,zoom=1,dx=0,dy=0,serial=0
+let selected='',key='cao',data,mode=0,variant=6,zoom=1,dx=0,dy=0,serial=0
 const cache={},pct=x=>(100*x).toFixed(1)+'%',met=x=>x.toFixed(2)+' m'
 const palettes=[['#595387','#9186b6','#e2d6be','#ffe5a0','#f8ab4b','#d05227'],['#683e88','#8467b5','#6794d4','#75c7c2','#b6dfab','#f9db72']]
 function field(g){
@@ -87,6 +87,7 @@ function drawing(index,right){
   const v=-depth/2-2.5
   s+='<g transform="translate('+cx+' '+cy+') rotate('+a+')">'+path('M'+(-l/2)+' '+v+'h'+l+'m0 -1v2 M'+(-l/2)+' '+(v-1)+'v2','#485971',.29)+box(-5.5,v-1.8,11,3.6,'#ffffffee')+txt(0,v+1,3.1,l+' m','#3e4c60',550)+'</g>'
  }
+ if(mode===1)for(const [a,b,t] of plan.samples)s+='<circle cx="'+a+'" cy="'+b+'" r=".79" fill="'+(t>=60?'#106147':'#d61950')+'"><title>南墙最长连续日照 '+t+' 分钟</title></circle>'
  if(right&&$('#ghost').checked)s+=data.plans[0].rows.filter(a=>a[7]).map(row=>block(row,false,true)).join('')
  s+='</g><g transform="translate('+(x+298)+' '+(y+24)+')">'+txt(0,-8,5.5,'N','#1d3446',700)+path('M0 -5 L4 8 L0 5 L-4 8Z','#203646',.5,'white')+path('M0 -5 V5 L-4 8Z','none',0,'#203646')+'</g>'
  const d=zoom>=2?10:20
@@ -101,12 +102,12 @@ function paint(){
  $('#reset').textContent=Math.round(zoom*100)+'%'
  all('.drawing').forEach(a=>a.classList.toggle('zoom',zoom>1))
  const keyItem=(color,label)=>'<span><i style="background:'+color+'"></i>'+label+'</span>'
- $('#legend').innerHTML=(mode?'<span>0<em style="background:linear-gradient(90deg,'+palettes[mode===1?0:1].join(',')+')"></em>'+(mode===1?'6 h':'≥ 3 m/s')+'</span>':keyItem('#779f92','公示住宅')+keyItem('#527ce1','重排住宅')+keyItem('#bac7d1','固定体量'))+($('#ghost').checked?'<span><i style="background:none;border:2px dashed #d2513b"></i>原楼位</span>':'')+'<span>示意边界 · 同比例</span>'
+ $('#legend').innerHTML=(mode?'<span>0<em style="background:linear-gradient(90deg,'+palettes[mode===1?0:1].join(',')+')"></em>'+(mode===1?'6 h':'≥ 3 m/s')+'</span>':keyItem('#779f92','公示住宅')+keyItem('#527ce1','重排住宅')+keyItem('#bac7d1','固定体量'))+($('#ghost').checked?'<span><i style="background:none;border:2px dashed #d2513b"></i>原楼位</span>':'')+(mode===1?keyItem('#106147','南墙 ≥ 1 h')+keyItem('#d61950','南墙 < 1 h'):'')+'<span>示意边界 · 同比例</span>'
 }
 function stats(){
  const plans=data.plans,r=plans[variant].metrics,base=plans[0].metrics
  $('#variant').value=variant
- $('#note').textContent=(variant===5?'自动复排不读取可动楼位，参数在这两例上校准。':variant>=3?'本轮用公示楼位参与筛选。':'按既定住宅清单生成，未用原楼位筛选。')+'可联动缩放、放大后拖动。'
+ $('#note').textContent=(variant>=5?'自动复排不读取可动楼位，参数在这两例上校准。':variant>=3?'本轮用公示楼位参与筛选。':'按既定住宅清单生成，未用原楼位筛选。')+'可联动缩放、放大后拖动。'
  $('#basis').textContent='共同室外点 '+data.common.toLocaleString('zh-CN')+' 个，南墙 '+r.count+' 个采样点。点击轮次切换右图。'
  $('#result').innerHTML=[['同号基底重合',pct(r.hit),'现有强排 '+pct(plans[1].metrics.hit)],['楼心平均偏差',met(r.distance),'最大 '+met(r.max)],['南墙连续日照 ≥ 1 h',pct(r.facade),'公示推演 '+pct(base.facade)],['双向平均弱风点',pct(r.low),'公示推演 '+pct(base.low)]].map(([a,b,c])=>'<div><span>'+a+'</span><b>'+b+'</b><small>'+c+'</small></div>').join('')
  $('tbody').innerHTML=plans.map(({metrics:m},i)=>'<tr class="'+(variant===i?'chosen':'')+'"><td>'+(i?'<button data-i="'+i+'">'+rounds[i]+'</button>':rounds[i])+'</td>'+[pct(m.hit),pct(m.loose),met(m.distance),met(m.max),met(m.gap),pct(m.facade),m.mean.toFixed(2)+' h',pct(m.lit),pct(m.low)].map(a=>'<td>'+a+'</td>').join('')+'</tr>').join('')
@@ -115,7 +116,7 @@ function stats(){
 async function loadSite(id){
  const request=++serial
  try{
-  const d=cache[id]??await fetch(id+'.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()})
+  const d=cache[id]??await fetch(id+'.json?v=5').then(r=>{if(!r.ok)throw Error(r.status);return r.json()})
   cache[id]=d
   if(request!==serial)return
   data=d;key=id;selected="";zoom=1;dx=dy=0
@@ -123,7 +124,7 @@ async function loadSite(id){
   $('#title').textContent=c.title+' · '+c.type
   $('#facts').textContent='用地 '+c.area+' ㎡　 容积率 '+c.far+'　 重排 '+c.count+' 栋住宅　·　示意模型'
   $('#pubdate').textContent=c.date+' 公示'
-  $('#tradeoff').textContent=c.trade+(id==='cao'?' 边界扰动 100 次，有 19 次参考案不再满足试算条件。其余 81 次自动复排的最低重合率为 84.5%。':' 边界扰动 100 次，有 39 次参考案不再满足试算条件。其余 61 次自动复排的最低重合率为 80.6%。')+' 扰动为每个顶点沿两轴各随机移动不超过 1 米，再等比校准面积。'
+  $('#tradeoff').textContent=c.trade+(id==='cao'?' R4 边界扰动 100 次，有 19 次参考案不再满足试算条件。其余 81 次自动复排的最低重合率为 84.5%。':' R4 边界扰动 100 次，有 39 次参考案不再满足试算条件。其余 61 次自动复排的最低重合率为 80.6%。')+' 扰动为每个顶点沿两轴各随机移动不超过 1 米，再等比校准面积。'
   $('#sources').innerHTML='<h3>'+c.tag+' 单元</h3><p>公示与出让资料列明用地 '+c.area+' ㎡、容积率 '+c.far+'、计容面积 '+c.gfa+' ㎡。</p><p>'+c.note+'</p><p>矩形基底 × 分段层数合计 '+c.volume+' ㎡，只作六案等量校验，与法定计容口径不同。</p><p>'+c.context+'</p><p><a href="'+c.plan+'">规划公示原件 ↗</a>　<a href="https://biz.ghzyj.sh.gov.cn/shtdsc/jy/api/wholeLife/info/0/'+c.land+'">上海土地市场 ↗</a>　<a href="'+c.price+'">成交报道 ↗</a></p>'
   all('#sites button').forEach(el=>el.setAttribute('aria-pressed',el.dataset.site===key))
   stats()
@@ -162,7 +163,7 @@ $('#print').onclick=()=>window.print()
 $('#save').onclick=()=>{
  if(!data)return
  const d=(i,x)=>drawing(i,!!i).replace('<svg ','<svg x="'+x+'" y="80" width="760" height="512" ')
- save('image/svg+xml','<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="670" font-family="Arial,PingFang SC,sans-serif">'+box(0,0,1600,670,'white')+txt(410,52,24,cases[key].title+'　公示推演')+txt(1190,52,24,rounds[variant]+'　'+layers[mode])+d(0,30)+d(variant,810)+txt(800,608,16,(mode===1?'紫 → 橙　地面日照 0 至 6 h':mode?'紫 → 黄　风速 0 至 ≥ 3 m/s':'绿为公示住宅　蓝为重排住宅　灰为固定体量')+($('#ghost').checked?'　红色虚线为原楼位':''))+txt(800,644,18,'上海住宅总图实验　·　示意边界与自绘体量　·　景观及步道为示意　·　模拟结果不作报批依据')+'</svg>','svg')
+ save('image/svg+xml','<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="670" font-family="Arial,PingFang SC,sans-serif">'+box(0,0,1600,670,'white')+txt(410,52,24,cases[key].title+'　公示推演')+txt(1190,52,24,rounds[variant]+'　'+layers[mode])+d(0,30)+d(variant,810)+txt(800,608,16,(mode===1?'紫 → 橙　地面 0 至 6 h　南墙绿 ≥ 1 h，红 < 1 h':mode?'紫 → 黄　风速 0 至 ≥ 3 m/s':'绿为公示住宅　蓝为重排住宅　灰为固定体量')+($('#ghost').checked?'　红色虚线为原楼位':''))+txt(800,644,18,'上海住宅总图实验　·　示意边界与自绘体量　·　景观及步道为示意　·　模拟结果不作报批依据')+'</svg>','svg')
 }
 $('#csv').onclick=()=>{
  if(!data)return
