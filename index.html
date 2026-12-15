@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="对照上海静安两份规划公示，查看同一地块的智能强排、冬至日照和行人高度风场。">
+<title>上海住宅总图实验 · Housing Design</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="atlas.css">
+<header><div class="wrap mast"><a class="brand" href="./"><img src="mark.svg" width="34" height="34" alt="">住宅设计 <span>HOUSING DESIGN</span></a>
+<nav><a href="#scores">评测表</a><a href="#notes">方法与来源</a><button id="print">打印对照图 ↗</button></nav></div></header>
+<main class="wrap">
+<section class="intro"><div><div class="eyebrow">上海 · 静安区　 /　住宅强排实验</div><h1 id="title">上海住宅总图实验</h1><p id="facts"></p></div>
+<div id="sites" class="switch" aria-label="切换地块"><button data-site="cao">曹家渡 <small>9A-20</small></button><button data-site="shi">石门二路 <small>053-b-1</small></button></div></section>
+<section class="desk" aria-label="总平面联动对照">
+<div class="controls"><div id="layers" class="switch" aria-label="分析图层"></div><div class="tools"><label><input type="checkbox" id="ghost" checked>叠加原楼位</label><button data-zoom="-1" aria-label="缩小">−</button><button data-zoom="0" id="reset" aria-label="复位">100%</button><button data-zoom="1" aria-label="放大">＋</button></div></div>
+<div class="pair"><article><div class="bar"><b><i></i>公示方案推演</b><small id="pubdate"></small></div><div id="a" class="drawing"></div></article>
+<article><div class="bar"><b><i></i>算法强排</b><select id="variant" aria-label="选择对照轮次"></select></div><div id="b" class="drawing"></div></article></div>
+<div class="legend" id="legend"></div><div id="details"></div></section>
+<div class="caption"><span id="note"></span><button id="save">下载双图 SVG ↓</button></div>
+<div id="result" aria-live="polite"></div>
+<section id="scores"><div class="sectionhead"><h2>逐轮评测</h2><button id="csv">下载数据 CSV ↓</button></div>
+<p class="sub" id="basis"></p><div class="scroll"><table><thead><tr><th>选取方案</th><th>同号重合</th><th>不计楼号</th><th>楼心均差</th><th>最大偏差</th><th>排距偏差</th><th>南墙 ≥ 1 h</th><th>南墙均时</th><th>场地 ≥ 1 h</th><th>弱风点</th></tr></thead><tbody></tbody></table></div>
+<p class="sub" id="tradeoff"></p></section>
+<section id="notes"><h2>从公示到模型</h2><div class="columns"><div id="sources"></div><div><h3>如何解读</h3>
+<p>两块高价宅地代表不同住区形态。选样参考土地成交和公示资料完整性，“高端”是研究选样描述，不代表官方分类或房价排名。图中轮廓由公开资料人工估读，按披露用地面积等比校准。全部图形为独立绘制，树木、步道、周边轮廓、道路和屋顶细节仅作图示。</p>
+<p>同一地块各案沿用同一示意边界、固定体量、住宅清单、朝向和净距。公示方案也经过相同的矩形化处理。朝向为长轴自东逆时针角度。可动住宅同号交叠面积除以可动住宅基底总面积即同号重合率，另列不计楼号的交叠。楼心按栋等权，排距偏差取各对楼心沿排布法向的相对位移绝对值均值。</p>
+<p>R0 依次用原有单楼型强排首案取位，按分段体量复核。R1 自动识别可排区。R2 按参考形态择优，R3 在相似方案中兼顾日照与风。R4 固定一套规则重新排布，运行时不读可动楼心。两块地都参与了规则校准，结果仅反映样本内表现。</p></div>
+<div><h3>环境测算边界</h3>
+<p>日照按 2001 年 12 月 22 日真太阳时 9–15 时，北纬 31°14′、东经 121°28′，每分钟计算一次。南墙仅统计可动住宅，距地 0.9 米、水平步长不超过 0.6 米，按墙面朝向裁切后取最长连续时段。场地取地面累计时长，两者均忽略不足 5 分钟的片段。</p>
+<p>风场采用距地 1.5 米的水平切片，东南与西北各设 3 m/s 来流，弱风点为低于 0.5 m/s 的比例，两向等权。场地与风的表格统计只取六案共有的 1 米室外网格。图层显示各案全部室外点，颜色分档有取整。场地日照图与南墙采样是两项独立测算。</p>
+<p>未纳入界外遮挡、真实窗位、裙房细部、架空通风和地形。风为简化模型，未做 CFD 或现场校核。未核全消防、交通、停车及规划条件。研究不作报批、合规或居住性能承诺。</p></div></div></section>
+<footer>上海住宅总图实验　 /　2026.12　 ·　独立研究，与项目开发及设计单位无关联<a href="#title">返回图面 ↑</a></footer>
+</main>
+<script src="atlas.js" defer></script>
+</html>
